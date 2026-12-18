@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DennisCasafino | GitHub Portfolio</title>
+    <style>
+        /* Palette Colori: Rosso Rubino, Nero Antracite, Grigio Grafite e Bianco Ghiaccio */
+        :root {
+            --bg-main: #0b0d10;
+            --bg-card: #15181e;
+            --bg-card-hover: #1c2028;
+            --accent-red: #e63946;
+            --accent-red-glow: rgba(230, 57, 70, 0.35);
+            --accent-amber: #f4a261;
+            --text-main: #f1faee;
+            --text-muted: #9aa5b1;
+            --border-color: #262b36;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at top right, rgba(230, 57, 70, 0.12), transparent 40%),
+                              radial-gradient(circle at bottom left, rgba(244, 162, 97, 0.06), transparent 40%);
+        }
+
+        /* Intestazione Hero */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(230, 57, 70, 0.15);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 10px;
+        }
+
+        header h1 span {
+            color: var(--accent-red);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 25px;
+        }
+
+        .btn-github-profile {
+            display: inline-block;
+            background-color: var(--accent-red);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 26px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px var(--accent-red-glow);
+        }
+
+        .btn-github-profile:hover {
+            background-color: #d62828;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px var(--accent-red-glow);
+        }
+
+        /* Contenitore Principale e Barra di Ricerca */
+        main {
+            max-width: 1150px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex: 1;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 260px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 18px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-red);
+        }
+
+        .repo-count {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .repo-count b {
+            color: var(--accent-red);
+        }
+
+        /* Griglia delle Repository */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid transparent;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: #363d4d;
+            border-top-color: var(--accent-red);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .lang-tag {
+            background-color: rgba(244, 162, 97, 0.15);
+            color: var(--accent-amber);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .card-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-code {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-code:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .btn-live {
+            background-color: var(--accent-red);
+            color: #ffffff;
+        }
+
+        .btn-live:hover {
+            background-color: #c1121f;
+        }
+
+        /* Stato di caricamento ed errore */
+        .status-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="badge">Developer Hub</div>
+        <h1>Dennis <span>Casafino</span></h1>
+        <p>Esplora tutte le mie repository, gli esercizi scolastici e le applicazioni web pubblicate su GitHub.</p>
+        <a id="profileLink" href="https://github.com" target="_blank" class="btn-github-profile">Vai al Profilo GitHub &rarr;</a>
+    </header>
+
+    <main>
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Cerca una repository per nome o descrizione...">
+            </div>
+            <div class="repo-count">Progetti trovati: <b id="count">0</b></div>
+        </div>
+
+        <div class="grid" id="repoGrid">
+            <div class="status-msg">Caricamento repository da GitHub in corso...</div>
+        </div>
+    </main>
+
+    <footer>
+        DennisCasafino &bull; GitHub Portfolio
+    </footer>
+
+    <script>
+        var GITHUB_USERNAME = "DennisCasafino";
+
+        var tutteLeRepo = [];
+        var grid = document.getElementById("repoGrid");
+        var countSpan = document.getElementById("count");
+        var searchInput = document.getElementById("searchInput");
+
+        // Scarica automaticamente tutte le repository pubbliche dall'API di GitHub
+        fetch("https://github.com" + GITHUB_USERNAME + "/repos?sort=updated&per_page=100")
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error("Utente non trovato");
+                }
+                return response.json();
+            })
+            .then(function(data) {
+                tutteLeRepo = data;
+                mostraRepo(tutteLeRepo);
+            })
+            .catch(function(error) {
+                grid.innerHTML = '<div class="status-msg">⚠️ Impossibile caricare le repository al momento. Riprova tra qualche secondo!</div>';
+            });
+
+        function mostraRepo(lista) {
+            grid.innerHTML = "";
+            countSpan.innerText = lista.length;
+
+            if (lista.length === 0) {
+                grid.innerHTML = '<div class="status-msg">Nessuna repository trovata con questo filtro.</div>';
+                return;
+            }
+
+            for (var i = 0; i < lista.length; i++) {
+                var repo = lista[i];
+                var linguaggio = repo.language ? repo.language : "HTML / Codice";
+                var descrizione = repo.description ? repo.description : "Progetto caricato su GitHub.";
+                var liveUrl = repo.homepage ? repo.homepage : "https://github.io" + repo.name + "/";
+
+                var cardHTML = 
+                    '<div class="card">' +
+                        '<div>' +
+                            '<div class="card-header">' +
+                                '<div class="card-title">' + repo.name + '</div>' +'' + linguaggio + '' +'' +'' + descrizione + '' +'' +'' +'Codice GitHub' +'Apri Sito' +'' +'';grid.innerHTML += cardHTML;
+}
+}
+searchInput.addEventListener("input", function() {
+var testo = searchInput.value.toLowerCase();
+var filtrate = [];
+for (var i = 0; i < tutteLeRepo.length; i++) {
+var nome = tutteLeRepo[i].name.toLowerCase();
+var desc = tutteLeRepo[i].description ? tutteLeRepo[i].description.toLowerCase() : "";
+if (nome.indexOf(testo) !== -1 || desc.indexOf(testo) !== -1) {
+filtrate.push(tutteLeRepo[i]);
+}
+}
+mostraRepo(filtrate);
+});
